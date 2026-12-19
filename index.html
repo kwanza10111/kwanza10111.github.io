@@ -112,6 +112,9 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--accent)}
 
 /* Skills */
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bring{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bring h3{color:var(--accent)}
+.bring p{color:var(--ink)}
 .skills div{border:1px solid var(--line);border-radius:10px;padding:20px}
 .skills h3{font-size:17px;margin-bottom:10px}
 .skills p{color:var(--soft);font-size:15px;margin:0}
@@ -150,6 +153,7 @@ footer{padding:24px 0;color:var(--soft);font-size:14px}
   <div class="wrap">
     <b>Kwanele Shezi</b>
     <div class="links">
+      <a href="#bring">Why me</a>
       <a href="#work">Work</a>
       <a href="#school">School</a>
       <a href="#all">Everything</a>
@@ -163,16 +167,16 @@ footer{padding:24px 0;color:var(--soft);font-size:14px}
 <header class="wrap hero">
   <div>
     <h1>Kwanele Shezi</h1>
-    <p class="role">Full-stack developer and systems analyst. Founder of Romela.</p>
-    <p class="intro">I build real software for real users in South Africa: a live campus food ordering platform, a learning platform for schools and organisations, and websites for clients. I'm in my final year of a Diploma in Computer Engineering at CPUT, and I like the whole picture: the problem, the design, the system and the business behind it.</p>
+    <p class="role">Graduate software developer and systems analyst, looking for my first full-time role.</p>
+    <p class="intro">I already ship software that real people use: a live campus food ordering platform, a branded learning platform for schools and organisations, and websites for paying clients. I'm in my final year of a Diploma in Computer Engineering at CPUT. On your team I'd bring full-stack building, clear requirements and documentation, and the habit of seeing a product through to launch.</p>
     <div class="btns">
-      <a class="btn main" href="#work">See my work</a>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn main" href="#contact">Hire me</a>
+      <a class="btn" href="#work">See my work</a>
     </div>
     <div class="facts">
       <span>Cape Town, South Africa</span>
       <span>Graduating 2027</span>
-      <span>Open to graduate software roles</span>
+      <span>Open to graduate developer and systems analyst roles</span>
     </div>
   </div>
   <div class="code" aria-label="A short summary written as code">
@@ -203,10 +207,23 @@ footer{padding:24px 0;color:var(--soft);font-size:14px}
   </div>
 </div>
 
+<section id="bring">
+  <div class="wrap">
+    <h2>What I bring to your team</h2>
+    <p class="lead">Each point is backed by work you can see on this page.</p>
+    <div class="skills bring">
+      <div><h3>I ship full products</h3><p>I built CampusBite end to end, from the database and back end to the app students use, and it's live today.</p></div>
+      <div><h3>I care about quality</h3><p>66+ automated tests on CampusBite, and a load test of 10,000 virtual users with no errors.</p></div>
+      <div><h3>I turn problems into systems</h3><p>Requirements, feasibility studies and technical documents for clients, the way I was trained in systems analysis.</p></div>
+      <div><h3>I work well with people</h3><p>I deliver for paying clients, work on student-led Enactus projects, and led the setup of my department's student council.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="work">
   <div class="wrap">
-    <h2>Selected work</h2>
-    <p class="lead">Most of this code lives in private company repositories, so each project comes with a short README of what I did. I'm happy to walk through any of the code in an interview.</p>
+    <h2>Work you can check</h2>
+    <p class="lead">Most of this code lives in private company repositories, so each project comes with a short README of what I did and what it shows about how I work. I'm happy to walk through any of the code in an interview.</p>
 
     <article class="case">
       <figure class="shot phone">
@@ -234,6 +251,8 @@ footer{padding:24px 0;color:var(--soft);font-size:14px}
             <p class="stack">React · TypeScript · Vite · Tailwind · Supabase · PostgreSQL · Cloudflare · Paystack · Vitest</p>
             <h4>## Result</h4>
             <p>Live on the web, with mobile apps on their way to the app stores. 66+ automated tests, and a load test of 10,000 virtual users with no errors.</p>
+            <h4>## What it shows</h4>
+            <p>Full-stack development, database design and security, API integration, testing, and running a product people use.</p>
           </div>
         </div>
         <a class="more" href="https://campusbite.co.za">Visit campusbite.co.za</a>
@@ -265,6 +284,8 @@ footer{padding:24px 0;color:var(--soft);font-size:14px}
             <p class="stack">WordPress · PHP · Tutor LMS · MainWP · cPanel</p>
             <h4>## Result</h4>
             <p>Live at lenssight.co.za with pages for schools, colleges, corporate teams, NGOs and government programmes.</p>
+            <h4>## What it shows</h4>
+            <p>Multi-tenant system design, role-based access, product thinking and pricing a service for different customers.</p>
           </div>
         </div>
         <a class="more" href="https://lenssight.co.za">Visit lenssight.co.za</a>
@@ -294,6 +315,8 @@ footer{padding:24px 0;color:var(--soft);font-size:14px}
             <p class="stack">WordPress · WooCommerce · Content design</p>
             <h4>## Result</h4>
             <p>A live store selling the brand's cleanser range, with ongoing site care.</p>
+            <h4>## What it shows</h4>
+            <p>Delivering for a paying client from requirements to launch, then looking after the site.</p>
           </div>
         </div>
         <a class="more" href="https://indegh.co.za">Visit indegh.co.za</a>
@@ -407,11 +430,11 @@ footer{padding:24px 0;color:var(--soft);font-size:14px}
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2>Let's talk</h2>
-    <p class="lead">I'm looking for a graduate or junior software role, and I take on freelance work through Romela. Ask me for my CV.</p>
+    <h2>Hiring for a graduate role?</h2>
+    <p class="lead">I'm looking for a graduate software developer or systems analyst role. Email me and I'll send my CV and set up a time to walk you through my code.</p>
     <p class="mail">shezikwanele07@gmail.com</p>
     <div class="btns">
-      <a class="btn main" href="mailto:shezikwanele07@gmail.com">Email me</a>
+      <a class="btn main" href="mailto:shezikwanele07@gmail.com">Email me for my CV</a>
       <a class="btn" href="https://www.linkedin.com/in/kwanele-shezidev">LinkedIn</a>
     </div>
   </div>
