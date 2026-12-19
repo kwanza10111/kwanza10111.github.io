@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwanele Shezi portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Colours: black, white and greys only */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0a0a);
+  --panel:light-dark(#f4f4f4,#141414);
+  --ink:light-dark(#111111,#ededed);
+  --soft:light-dark(#555555,#9a9a9a);
+  --line:light-dark(#e2e2e2,#262626);
+  --solid:light-dark(#111111,#ededed);
+  --onsolid:light-dark(#ffffff,#0a0a0a);
+  --accent:light-dark(#1f5fd1,#6fa6ff);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,6vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.lead{color:var(--soft);max-width:60ch;margin-bottom:32px}
+
+/* Top bar */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:"Inter Tight",sans-serif;font-size:18px;margin-right:auto}
+nav .links{display:flex;gap:18px;overflow-x:auto}
+nav .links a{text-decoration:none;color:var(--soft);font-size:15px;white-space:nowrap;padding:10px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--accent)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px 20px 80px;border:0}
+.role{font-size:20px;color:var(--soft);margin:16px 0 20px}
+.hero p.intro{max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--solid);border-radius:6px;text-decoration:none;font-weight:500}
+.btn.main{background:var(--solid);color:var(--onsolid)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:var(--soft);font-size:15px}
+
+/* Code card, like a GitHub README "about me" */
+.code{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.code .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.code pre{margin:0;padding:20px;font:14px/1.7 "JetBrains Mono",monospace;overflow-x:auto;color:var(--soft)}
+.code pre b{color:var(--ink);font-weight:500}
+
+/* Numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px}
+.nums div{padding:22px 20px;border-left:1px solid var(--line)}
+.nums div:first-child{border-left:0}
+.nums strong{display:block;font:700 34px/1.1 "Inter Tight",sans-serif}
+.nums span{color:var(--soft);font-size:14px}
+
+/* Case studies */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;padding:40px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:8px}
+.shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;align-self:start}
+.shot img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.shot.phone img{width:auto;max-width:100%;max-height:520px;margin:0 auto}
+.shot figcaption{color:var(--soft);font-size:13px;margin-top:10px;text-align:center}
+.shot.art{aspect-ratio:4/3;display:grid;place-items:center;padding:24px}
+.shot svg{width:100%;max-height:240px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.shot svg .f{fill:var(--ink);stroke:none}
+.shot svg .a{fill:var(--accent);stroke:none}
+.shot svg .g{stroke:var(--soft)}
+.meta{color:var(--soft);font-size:15px;margin:8px 0 16px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.dot.wait{background:transparent;border:1.5px solid var(--accent)}
+.readme{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.rbar{padding:9px 16px;border-bottom:1px solid var(--line);background:var(--panel);font:500 13px "JetBrains Mono",monospace;color:var(--soft)}
+.rbody{padding:4px 18px 12px}
+.rbody h4{font:500 14px "JetBrains Mono",monospace;color:var(--accent);margin:14px 0 6px}
+.rbody p,.rbody li{font-size:15px}
+.rbody ul{margin:0;padding-left:20px}
+.rbody li{margin-bottom:3px}
+.rbody .stack{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--soft)}
+.more{font-weight:500;color:var(--accent);text-underline-offset:3px}
+
+/* School work */
+.school{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.school article{border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column}
+.school .mod{color:var(--accent);font-size:14px;margin-bottom:8px}
+.school h3{font-size:19px;margin-bottom:10px}
+.school p{font-size:15px}
+.school .tags{margin:auto 0 0;padding-top:8px}
+@media (max-width:860px){.school{grid-template-columns:minmax(0,1fr)}}
+
+/* All work list */
+.list{border-top:2px solid var(--accent)}
+.row{display:grid;grid-template-columns:5em minmax(0,1.1fr) minmax(0,2fr) 8em;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .y,.row .s{color:var(--soft);font-size:15px}
+.row .s{text-align:right}
+.row b{font-weight:600}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skills div{border:1px solid var(--line);border-radius:10px;padding:20px}
+.skills h3{font-size:17px;margin-bottom:10px}
+.skills p{color:var(--soft);font-size:15px;margin:0}
+
+/* Awards and education */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.two ol{list-style:none;margin:0;padding:0}
+.two li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.two li span{font:700 18px "Inter Tight",sans-serif}
+
+/* Contact */
+.contact{background:var(--solid);color:var(--onsolid);border:0}
+.contact .lead{color:inherit;opacity:.7}
+.contact .btn{border-color:var(--onsolid)}
+.contact .btn.main{background:var(--onsolid);color:var(--solid)}
+.contact .mail{font:500 clamp(20px,3vw,28px) "Inter Tight",sans-serif;margin:8px 0 0;overflow-wrap:anywhere}
+footer{padding:24px 0;color:var(--soft);font-size:14px}
+
+@media (max-width:860px){
+  .hero,.case,.two{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:32px;padding-top:48px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums div:nth-child(3){border-left:0}
+  .nums div:nth-child(n+3){border-top:1px solid var(--line)}
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:4em minmax(0,1fr)}
+  .row .d{grid-column:2}
+  .row .s{grid-column:2;text-align:left}
+  nav .links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <b>Kwanele Shezi</b>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#school">School</a>
+      <a href="#all">Everything</a>
+      <a href="#skills">Skills</a>
+      <a href="#awards">Awards</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Kwanele Shezi</h1>
+    <p class="role">Full-stack developer and systems analyst. Founder of Romela.</p>
+    <p class="intro">I build real software for real users in South Africa: a live campus food ordering platform, a learning platform for schools and organisations, and websites for clients. I'm in my final year of a Diploma in Computer Engineering at CPUT, and I like the whole picture: the problem, the design, the system and the business behind it.</p>
+    <div class="btns">
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="facts">
+      <span>Cape Town, South Africa</span>
+      <span>Graduating 2027</span>
+      <span>Open to graduate software roles</span>
+    </div>
+  </div>
+  <div class="code" aria-label="A short summary written as code">
+    <div class="bar"><i></i><i></i><i></i></div>
+<pre><b>const</b> kwanele = {
+  role: <b>"Full-stack developer · Systems analyst"</b>,
+  based: <b>"Cape Town, South Africa"</b>,
+  studying: <b>"Computer Engineering, CPUT"</b>,
+
+  building: [
+    <b>"CampusBite"</b>,  // campus food ordering
+    <b>"LensSight"</b>,   // learning platform
+  ],
+  company: <b>"Romela"</b>,
+
+  stack: [<b>"React"</b>, <b>"TypeScript"</b>, <b>"Supabase"</b>,
+          <b>"PostgreSQL"</b>, <b>"WordPress"</b>, <b>"Java"</b>],
+};</pre>
+  </div>
+</header>
+
+<div class="wrap" style="padding-bottom:72px">
+  <div class="nums">
+    <div><strong>2</strong><span>products I run, both live</span></div>
+    <div><strong>66+</strong><span>automated tests on CampusBite</span></div>
+    <div><strong>10,000</strong><span>virtual users in a clean load test</span></div>
+    <div><strong>1 of 6</strong><span>students picked nationally for THENSA</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">Most of this code lives in private company repositories, so each project comes with a short README of what I did. I'm happy to walk through any of the code in an interview.</p>
+
+    <article class="case">
+      <figure class="shot phone">
+        <img src="img/campusbite.jpg" alt="CampusBite home screen on a phone, showing picks to try and cafeterias" width="488" height="900" loading="lazy">
+        <figcaption>campusbite.co.za, home screen</figcaption>
+      </figure>
+      <div>
+        <h3>CampusBite</h3>
+        <p class="meta"><i class="dot"></i>Live · Co-founder and full-stack developer</p>
+        <div class="readme">
+          <div class="rbar">README.md</div>
+          <div class="rbody">
+            <h4>## Problem</h4>
+            <p>Students lose time in cafeteria queues, and campus vendors have no simple way to take orders online.</p>
+            <h4>## What I did</h4>
+            <ul>
+              <li>Built a multi-tenant ordering and delivery platform with dashboards for students, vendors and runners</li>
+              <li>Designed the PostgreSQL database with Row Level Security, and PostGIS for matching runners</li>
+              <li>Wrote back-end Edge Functions with JWT auth and Zod validation</li>
+              <li>Added Google and Apple sign-in, Paystack payments, push notifications and Bluetooth kitchen printing</li>
+              <li>Moved the app onto its own Supabase and Cloudflare, with email through Resend</li>
+              <li>Designed the brand, app icons and brand guidelines</li>
+            </ul>
+            <h4>## Stack</h4>
+            <p class="stack">React · TypeScript · Vite · Tailwind · Supabase · PostgreSQL · Cloudflare · Paystack · Vitest</p>
+            <h4>## Result</h4>
+            <p>Live on the web, with mobile apps on their way to the app stores. 66+ automated tests, and a load test of 10,000 virtual users with no errors.</p>
+          </div>
+        </div>
+        <a class="more" href="https://campusbite.co.za">Visit campusbite.co.za</a>
+      </div>
+    </article>
+
+    <article class="case">
+      <figure class="shot">
+        <img src="img/lenssight.jpg" alt="LensSight home page with a sample learner dashboard" width="1265" height="800" loading="lazy">
+        <figcaption>lenssight.co.za, home page</figcaption>
+      </figure>
+      <div>
+        <h3>LensSight</h3>
+        <p class="meta"><i class="dot"></i>Live · Founder</p>
+        <div class="readme">
+          <div class="rbar">README.md</div>
+          <div class="rbody">
+            <h4>## Problem</h4>
+            <p>Schools, colleges, companies and training programmes need their own branded online classroom without building one from scratch.</p>
+            <h4>## What I did</h4>
+            <ul>
+              <li>Built a learning platform where each client gets its own branded site, web address and database</li>
+              <li>Made an own WordPress theme over Tutor LMS, with third-party branding removed</li>
+              <li>Set up roles so teachers, learners and leaders see only what they need</li>
+              <li>Enrolled learners by class, so one step gives them every subject</li>
+              <li>Designed the sales site, pricing and pilots for each audience</li>
+            </ul>
+            <h4>## Stack</h4>
+            <p class="stack">WordPress · PHP · Tutor LMS · MainWP · cPanel</p>
+            <h4>## Result</h4>
+            <p>Live at lenssight.co.za with pages for schools, colleges, corporate teams, NGOs and government programmes.</p>
+          </div>
+        </div>
+        <a class="more" href="https://lenssight.co.za">Visit lenssight.co.za</a>
+      </div>
+    </article>
+
+    <article class="case">
+      <figure class="shot">
+        <img src="img/indegh.jpg" alt="INDEGH online store home page with three cleansers" width="1265" height="750" loading="lazy">
+        <figcaption>indegh.co.za, home page</figcaption>
+      </figure>
+      <div>
+        <h3>INDEGH</h3>
+        <p class="meta"><i class="dot"></i>Live · Freelance web developer</p>
+        <div class="readme">
+          <div class="rbar">README.md</div>
+          <div class="rbody">
+            <h4>## Problem</h4>
+            <p>A South African skincare brand needed an online store and a steady social media presence.</p>
+            <h4>## What I did</h4>
+            <ul>
+              <li>Built the WordPress and WooCommerce store, from requirements to launch</li>
+              <li>Set up products, delivery across South Africa and the store's policy pages</li>
+              <li>Make the brand's social media posts from its own photos and videos</li>
+            </ul>
+            <h4>## Stack</h4>
+            <p class="stack">WordPress · WooCommerce · Content design</p>
+            <h4>## Result</h4>
+            <p>A live store selling the brand's cleanser range, with ongoing site care.</p>
+          </div>
+        </div>
+        <a class="more" href="https://indegh.co.za">Visit indegh.co.za</a>
+      </div>
+    </article>
+
+    <article class="case">
+      <figure class="shot art">
+        <svg viewBox="0 0 240 200" aria-hidden="true">
+          <circle cx="120" cy="100" r="12" class="f"/>
+          <ellipse cx="120" cy="100" rx="78" ry="28"/>
+          <ellipse cx="120" cy="100" rx="78" ry="28" transform="rotate(60 120 100)" class="g"/>
+          <ellipse cx="120" cy="100" rx="78" ry="28" transform="rotate(-60 120 100)" class="g"/>
+          <circle cx="198" cy="100" r="5" class="a"/>
+          <circle cx="81" cy="167" r="5" class="a"/>
+        </svg>
+        <figcaption>No public site yet</figcaption>
+      </figure>
+      <div>
+        <h3>UWC Nanotechnology Platform website</h3>
+        <p class="meta"><i class="dot wait"></i>In progress · Freelance web developer and systems analyst</p>
+        <div class="readme">
+          <div class="rbar">README.md</div>
+          <div class="rbody">
+            <h4>## Problem</h4>
+            <p>A university research platform needed a modern site where lab staff can post news and blogs themselves, with no technical help.</p>
+            <h4>## What I did</h4>
+            <ul>
+              <li>Ran the requirements with the client</li>
+              <li>Wrote the product requirements, technical design, design brief and data schema</li>
+              <li>Built a clickable prototype and started a custom WordPress theme, with no premium template</li>
+            </ul>
+            <h4>## Stack</h4>
+            <p class="stack">WordPress · Custom theme · Systems analysis</p>
+            <h4>## Result</h4>
+            <p>Design and documents done. The build is waiting on the university's hosting.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="school">
+  <div class="wrap">
+    <h2>School work</h2>
+    <p class="lead">Labs and projects from my Diploma in Computer Engineering at CPUT, where I work across hardware, networks and software.</p>
+    <div class="school">
+      <article>
+        <p class="mod">Process Control</p>
+        <h3>PLC bottle-counting conveyor</h3>
+        <p>Programmed a Siemens S7-300 PLC to count bottles on a conveyor using counters, with a KTP700 touch panel as the operator screen. Tested it in simulation and wrote a mini report.</p>
+        <div class="tags"><span>Siemens TIA Portal</span><span>S7-PLCSIM</span><span>HMI</span></div>
+      </article>
+      <article>
+        <p class="mod">Process Control</p>
+        <h3>Temperature controller simulation</h3>
+        <p>Modelled an ON/OFF temperature control loop and simulated how it holds a set point.</p>
+        <div class="tags"><span>MATLAB</span><span>Simulink</span></div>
+      </article>
+      <article>
+        <p class="mod">Digital Communications</p>
+        <h3>Network design labs</h3>
+        <p>Built and configured networks in Cisco Packet Tracer: IPv4 and IPv6 addressing, subnetting and VLSM, VLANs, SSH and network services. Wrote my own reference sheets for each topic.</p>
+        <div class="tags"><span>Cisco Packet Tracer</span><span>IPv6</span><span>VLANs</span></div>
+      </article>
+      <article>
+        <p class="mod">Software Development</p>
+        <h3>Java and JavaFX applications</h3>
+        <p>Object-oriented programs in Java using inheritance, polymorphism and abstract classes, with desktop interfaces built in JavaFX.</p>
+        <div class="tags"><span>Java</span><span>JavaFX</span><span>OOP</span><span>NetBeans</span></div>
+      </article>
+      <article>
+        <p class="mod">Microprocessors</p>
+        <h3>Embedded systems in C and C++</h3>
+        <p>Low-level programming for microcontrollers, working close to the hardware.</p>
+        <div class="tags"><span>C</span><span>C++</span><span>Embedded</span></div>
+      </article>
+      <article>
+        <p class="mod">Systems Design and Analysis</p>
+        <h3>Feasibility studies and business cases</h3>
+        <p>Took systems through the full development life cycle, from feasibility analysis to the business case. I now use the same method on client work.</p>
+        <div class="tags"><span>SDLC</span><span>Requirements</span><span>Feasibility</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="all">
+  <div class="wrap">
+    <h2>Everything I've worked on</h2>
+    <p class="lead">Products, client work, research and team projects.</p>
+    <div class="list">
+      <div class="row"><span class="y">2026</span><b>Romela</b><span class="d">Founded Romela Nna Moithuti Tech Solutions, the company behind my products and client work: websites, apps, maintenance, SEO and brand design.</span><span class="s">Founder</span></div>
+      <div class="row"><span class="y">2026</span><b>CampusBite</b><span class="d">Campus food ordering and delivery platform, plus its brand guidelines and app icons.</span><span class="s">Live</span></div>
+      <div class="row"><span class="y">2026</span><b>LensSight</b><span class="d">Branded learning platform for schools, colleges and organisations.</span><span class="s">Live</span></div>
+      <div class="row"><span class="y">2026</span><b>Property 007</b><span class="d">Full brand guideline (29 pages) for a video-first property platform, and the WordPress build that follows.</span><span class="s">In progress</span></div>
+      <div class="row"><span class="y">2026</span><b>INDEGH</b><span class="d">Online store and social media content for a skincare brand.</span><span class="s">Ongoing</span></div>
+      <div class="row"><span class="y">2026</span><b>UWC Nanotechnology Platform</b><span class="d">Custom WordPress site and full project documentation for a university research platform.</span><span class="s">In progress</span></div>
+      <div class="row"><span class="y">2026</span><b>CeCe Connect</b><span class="d">Feasibility study and software development plan for a client, recommending WordPress over a custom build.</span><span class="s">Delivered</span></div>
+      <div class="row"><span class="y">2026</span><b>Founders' Bridge</b><span class="d">Concept for a cross-faculty student venture studio and talent network at CPUT.</span><span class="s">Concept</span></div>
+      <div class="row"><span class="y">2026</span><b>Team Cobalt</b><span class="d">Winning entry at the Africa Energy Week Future Leaders Student Challenge.</span><span class="s">1st place</span></div>
+      <div class="row"><span class="y">2026</span><b>EECE Student Council</b><span class="d">Led the setup of a student council for the Electrical, Electronic and Computer Engineering department at CPUT, including its governance proposal.</span><span class="s">Leadership</span></div>
+      <div class="row"><span class="y">2025</span><b>Youth Venture Creation Programme</b><span class="d">AEDF and CPUT entrepreneurship programme, Level 2, Cohort 2.</span><span class="s">Participant</span></div>
+      <div class="row"><span class="y">CPUT</span><b>Archv, Enactus</b><span class="d">Student social enterprise project that reached the Enactus South Africa national finals.</span><span class="s">Top 8</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">What I use to plan, build and ship.</p>
+    <div class="skills">
+      <div><h3>Languages</h3><p>TypeScript, JavaScript, Java, C, C++, PHP, SQL</p></div>
+      <div><h3>Front end</h3><p>React, Vite, Tailwind CSS, shadcn/ui, TanStack Query, JavaFX</p></div>
+      <div><h3>Back end and data</h3><p>Supabase, PostgreSQL, PostGIS, Edge Functions, REST APIs, OAuth 2.0, JWT</p></div>
+      <div><h3>Platforms</h3><p>Cloudflare, WordPress, WooCommerce, Tutor LMS, cPanel, Git and GitHub</p></div>
+      <div><h3>Testing and quality</h3><p>Vitest, unit and integration tests, load testing, code review</p></div>
+      <div><h3>Analysis and design</h3><p>Requirements, systems design, technical documents, brand design, Google Stitch</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap two">
+    <div>
+      <h2>Awards</h2>
+      <ol>
+        <li><span>1st</span>Africa Energy Week Future Leaders Student Challenge 2026, Team Cobalt</li>
+        <li><span>1 of 6</span>Selected nationally for the THENSA programme</li>
+        <li><span>Top 8</span>Enactus South Africa National Competition, Archv project</li>
+        <li><span>Top 15</span>MTN Digital Challenge</li>
+        <li><span>2nd</span>STEM Challenge</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <ol>
+        <li><span>2027</span>Diploma in Computer Engineering, Cape Peninsula University of Technology (expected). Software development, microprocessors, networking, process control, systems design and analysis.</li>
+        <li><span>2023</span>National Senior Certificate, Sivananda Technical High School. Pure Mathematics and Physical Sciences.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lead">I'm looking for a graduate or junior software role, and I take on freelance work through Romela. Ask me for my CV.</p>
+    <p class="mail">shezikwanele07@gmail.com</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:shezikwanele07@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/kwanele-shezidev">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Kwanele Shezi · Built with plain HTML and CSS</div>
+</footer>
+
+</body>
+</html>
